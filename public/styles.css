@@ -2,18 +2,18 @@
    One stylesheet for the home page, the case studies and the resume. */
 
 :root{
-  --bg:#f8f9fb;
+  --bg:#faf8f5;
   --surface:#ffffff;
-  --alt:#eef2f6;
-  --ink:#121821;
-  --body:#343c48;
-  --muted:#5c6878;
-  --line:#dce3eb;
-  --accent:#1f3a5f;
+  --alt:#f5efed;
+  --ink:#1f1a1b;
+  --body:#3f3839;
+  --muted:#6c6264;
+  --line:#e7dedb;
+  --accent:#6d2335;
   --accent-ink:#ffffff;
-  --accent-soft:#e5ebf3;
+  --accent-soft:#f3e7e9;
   --error:#b3261e;
-  --shadow:0 1px 2px rgba(18,24,33,.05),0 18px 40px rgba(18,24,33,.08);
+  --shadow:0 1px 2px rgba(31,26,27,.04),0 18px 40px rgba(31,26,27,.07);
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wrap:1120px;
@@ -22,15 +22,15 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0e131a;--surface:#151c26;--alt:#111821;--ink:#e8edf4;--body:#c3ccd8;--muted:#8f9cad;--line:#243041;
-    --accent:#9fbbe0;--accent-ink:#0e131a;--accent-soft:#1a2533;--error:#f2b8b5;
+    --bg:#161213;--surface:#1e1819;--alt:#1a1516;--ink:#f1ebec;--body:#d4cacb;--muted:#a5999b;--line:#332a2c;
+    --accent:#e3a3b1;--accent-ink:#161213;--accent-soft:#2a1e21;--error:#f2b8b5;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px rgba(0,0,0,.4);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0e131a;--surface:#151c26;--alt:#111821;--ink:#e8edf4;--body:#c3ccd8;--muted:#8f9cad;--line:#243041;
-  --accent:#9fbbe0;--accent-ink:#0e131a;--accent-soft:#1a2533;--error:#f2b8b5;
+  --bg:#161213;--surface:#1e1819;--alt:#1a1516;--ink:#f1ebec;--body:#d4cacb;--muted:#a5999b;--line:#332a2c;
+  --accent:#e3a3b1;--accent-ink:#161213;--accent-soft:#2a1e21;--error:#f2b8b5;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px rgba(0,0,0,.4);
   color-scheme:dark;
 }
@@ -242,7 +242,7 @@ footer nav a:hover{color:var(--ink)}
 .cs-cover{background:var(--accent-soft);padding:64px 64px 0;overflow:hidden}
 .cs-cover img{box-shadow:var(--shadow);border-radius:8px 8px 0 0;margin:0 auto}
 .cs-cover.duo{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:end}
-.cs-cover.duo img+img{border-radius:28px 28px 0 0;border:7px solid #121821;border-bottom:0}
+.cs-cover.duo img+img{border-radius:28px 28px 0 0;border:7px solid #1f1a1b;border-bottom:0}
 .cs-section{padding:96px 0;border-top:1px solid var(--line)}
 .cs-section.first{border-top:0}
 .cs-grid{display:grid;grid-template-columns:240px 1fr;gap:48px}
