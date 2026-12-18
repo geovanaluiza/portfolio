@@ -56,3 +56,15 @@ test("other pages link to home-page sections that exist", () => {
     assert.deepEqual(bad, [], page);
   }
 });
+
+test("the resume stays readable by applicant tracking systems and AI screeners", () => {
+  const css = fs.readFileSync(path.join(pub, "styles.css"), "utf8");
+  const block = css.slice(css.indexOf("/* Resume page"), css.indexOf("/* 404 */"));
+  // Letter spacing turns "SUMMARY" into "S U M M A R Y" in the PDF text, and positioned
+  // elements are written to the PDF out of reading order.
+  assert.doesNotMatch(block, /letter-spacing:(?!0[;}])/);
+  assert.doesNotMatch(block, /position:\s*(relative|absolute)/);
+  assert.doesNotMatch(block, /::before|::after/);
+  const html = fs.readFileSync(path.join(pub, "resume.html"), "utf8");
+  for (const heading of ["Education", "Skills", "Experience", "Projects"]) assert.match(html, new RegExp(`<h2>${heading}</h2>`));
+});
