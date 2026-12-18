@@ -294,6 +294,14 @@ footer nav a:hover{color:var(--ink)}
 .next-study svg{width:48px;height:48px;flex-shrink:0;transition:transform .3s var(--ease)}
 .next-study:hover svg{transform:translateX(8px)}
 
+/* About page: journey timeline */
+.journey{margin-top:32px;border-left:1px solid var(--line);padding-left:0}
+.journey li{display:grid;grid-template-columns:120px 1fr;gap:24px;position:relative;padding:0 0 32px 32px}
+.journey li::before{content:"";position:absolute;left:-5px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.journey b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;color:var(--accent);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.journey h3{font-size:24px;margin-bottom:6px}
+.journey p{font-size:16px;font-weight:400;line-height:1.65;margin:0}
+
 /* Resume page: deliberately plain. One column, a standard font, real bullets and no letter
    spacing, so applicant tracking systems and AI screeners read every line in order. */
 .resume-page{padding:140px 0 96px}
@@ -408,6 +416,7 @@ footer nav a:hover{color:var(--ink)}
   .stats div:nth-child(n+3){border-top:1px solid var(--line)}
   .stats b{font-size:40px}
   .learned{grid-template-columns:1fr;gap:24px}
+  .journey li{grid-template-columns:1fr;gap:6px;padding-left:24px}
   .next-study{padding:64px 0}
   .next-study svg{width:32px;height:32px}
   .resume-page{padding:104px 0 64px}

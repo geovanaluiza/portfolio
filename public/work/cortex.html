@@ -34,7 +34,7 @@
     <button class="toggle" id="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     <ul class="menu" id="menu">
       <li><a href="/#work" class="active">Work</a></li>
-      <li><a href="/#about">About</a></li>
+      <li><a href="/about">About</a></li>
       <li><a href="/#experience">Experience</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a class="btn ghost" href="/resume">Resume</a></li>
@@ -114,7 +114,7 @@
         <p>Everything except the AI calls runs on free tiers. Each member's data is stored under their own ID, so “show me my notes” or “my saved questions” is one fast lookup, and a member can never reach someone else's rows. A note written on a phone and one written on a laptop are separate rows, so neither overwrites the other.</p>
         <figure class="diagram" aria-label="Cortex architecture diagram">
           <p class="swipe" aria-hidden="true">Swipe to see the whole diagram →</p>
-          <svg viewBox="0 0 960 430" role="img" aria-labelledby="arch-t arch-d">
+          <svg viewBox="0 0 960 430" role="img" aria-labeledby="arch-t arch-d">
             <title id="arch-t">How Cortex fits together</title>
             <desc id="arch-d">The patient's browser runs a Vue 3 app served by Azure Static Web Apps, which forwards API calls to Python Azure Functions. The functions read and write Table Storage and Blob Storage, call Azure OpenAI and send email through Resend. Google provides sign-in, Key Vault holds the secrets, and GitHub Actions deploys on every push.</desc>
             <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
@@ -174,7 +174,7 @@
             <p>A member pastes a report or adds a photo of one, presses a button, and the model explains it in plain English with questions for their doctor. Reading the X-ray image itself would have been the most impressive demo, but it amounts to a diagnosis, and a confident wrong answer about a scan is the worst thing this app could do to a patient.</p>
             <div class="why">
               <div><small>Guardrails</small><p>The model has to answer in a fixed format, and a line is kept only if its text actually appears in the report. Every call goes through a limit per member and a daily ceiling for the app.</p></div>
-              <div><small>When it's wrong</small><p>The text the model read sits beside its explanation, so the member can fix a misread word and ask again. Results are labelled “Made by AI, check with your doctor.”</p></div>
+              <div><small>When it's wrong</small><p>The text the model read sits beside its explanation, so the member can fix a misread word and ask again. Results are labeled “Made by AI, check with your doctor.”</p></div>
             </div>
           </article>
           <article class="decision rise">
