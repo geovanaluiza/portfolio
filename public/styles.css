@@ -137,6 +137,16 @@ section.alt{background:var(--alt)}
 .study .meta span{color:var(--ink)}
 .study .link{margin-top:auto;align-self:flex-start}
 
+/* Home: websites & tools with screenshots */
+.webwork{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.webcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:box-shadow .35s,transform .35s var(--ease)}
+.webcard:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.webcard img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.webcard>div{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.webcard h3{font-size:26px;margin:10px 0}
+.webcard p{font-size:15px;flex:1}
+.webcard .link{margin-top:20px;align-self:flex-start}
+
 /* Home: more projects */
 .more-title{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin:96px 0 28px}
 .more-title h3{font-size:34px;font-weight:400}
@@ -341,6 +351,7 @@ footer nav a:hover{color:var(--ink)}
 @media (max-width:1040px){
   .head,.rows>li,.skills>div,.coursework,.cs-grid{grid-template-columns:180px 1fr;gap:32px}
   .projects{grid-template-columns:1fr 1fr}
+  .webwork{grid-template-columns:1fr 1fr}
   .about{grid-template-columns:320px 1fr;gap:56px}
   .contact{gap:56px}
   .study,.study:nth-child(even){grid-template-columns:1fr}
@@ -384,6 +395,7 @@ footer nav a:hover{color:var(--ink)}
   .study h3{font-size:36px}
   .more-title{margin-top:72px;flex-direction:column;gap:4px}
   .projects{grid-template-columns:1fr}
+  .webwork{grid-template-columns:1fr}
   .card{padding:30px 24px}
   .about{grid-template-columns:1fr;gap:40px}
   .portrait{max-width:300px}
