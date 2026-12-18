@@ -3,430 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Geovana França</title>
-<meta name="description" content="Geovana França — Computer Science student and full-stack developer at Northwest University.">
+<script>document.documentElement.classList.add('js')</script>
+<title>Geovana França · Software Engineer</title>
+<meta name="description" content="Geovana França is a full-stack developer and Computer Science student at Northwest University, building software that makes complex information simple.">
+<link rel="canonical" href="https://geovana-franca.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://geovana-franca.vercel.app/">
+<meta property="og:title" content="Geovana França · Software Engineer">
+<meta property="og:description" content="Full-stack developer and Computer Science student at Northwest University, building software that makes complex information simple.">
+<meta property="og:image" content="https://geovana-franca.vercel.app/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#ffffff;
-  --bg-alt:#f5f5f7;
-  --text:#1d1d1f;
-  --muted:#6e6e73;
-  --line:#d2d2d7;
-  --line-soft:#e8e8ed;
-  --accent:#5c7a56;
-  --accent-hover:#4d6848;
-  --radius:18px;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font);color:var(--text);background:var(--bg);font-size:17px;line-height:1.55;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-img{display:block;max-width:100%}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-
-/* Nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;height:52px;display:flex;align-items:center;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom-color:var(--line-soft)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
-.brand{color:var(--text);font-weight:600;font-size:17px;letter-spacing:-.02em}
-.brand:hover{text-decoration:none}
-nav ul{display:flex;gap:28px;list-style:none}
-nav ul a{color:var(--text);font-size:13px;opacity:.8}
-nav ul a:hover{opacity:1;text-decoration:none}
-
-/* Hero */
-.hero{min-height:88vh;display:flex;align-items:center;text-align:center;padding:120px 0 80px}
-.hero .wrap{width:100%}
-.eyebrow{font-size:19px;font-weight:600;color:var(--muted);margin-bottom:12px}
-.hero h1{font-size:clamp(44px,8vw,88px);font-weight:700;letter-spacing:-.045em;line-height:1.03}
-.hero p.lead{font-size:clamp(19px,2.4vw,26px);color:var(--muted);max-width:640px;margin:20px auto 0;line-height:1.35;letter-spacing:-.02em}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-.btn{display:inline-block;background:var(--accent);color:#fff;font-size:17px;font-weight:500;padding:12px 24px;border-radius:980px;border:0;cursor:pointer;font-family:inherit;transition:background .2s}
-.btn:hover{background:var(--accent-hover);text-decoration:none}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.btn.ghost:hover{background:rgba(92,122,86,.06)}
-
-/* Sections */
-section{padding:110px 0}
-section.alt{background:var(--bg-alt)}
-.title{margin-bottom:56px}
-.title h2{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1.08}
-.title p{color:var(--muted);font-size:19px;margin-top:10px}
-
-/* About (Maya-style details list) */
-.bio{display:grid;grid-template-columns:280px 1fr;gap:64px;align-items:start}
-.avatar img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px}
-.details{list-style:none;margin-top:28px;border-top:1px solid var(--line-soft)}
-.details li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:15px}
-.details b{font-weight:600;width:120px;flex-shrink:0;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
-.bio-text p{font-size:19px;line-height:1.6;color:#333336;margin-bottom:18px}
-.actions{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
-.social{display:flex;gap:14px}
-.social a{width:40px;height:40px;border-radius:50%;background:var(--bg-alt);display:grid;place-items:center;color:var(--text);transition:background .2s}
-.social a:hover{background:var(--line-soft)}
-.social svg{width:18px;height:18px;fill:currentColor}
-
-/* Timeline (Maya-style) */
-.timeline{list-style:none;position:relative;padding-left:36px}
-.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
-.timeline>li{position:relative;margin-bottom:24px}
-.timeline>li::before{content:"";position:absolute;left:-36px;top:30px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.entry{background:var(--bg);border-radius:var(--radius);padding:28px 32px;border:1px solid var(--line-soft)}
-.alt .entry{border-color:transparent}
-.when{display:block;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-bottom:6px}
-.entry h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
-.entry h4{font-size:15px;font-weight:400;color:var(--muted);margin-top:2px}
-.entry p{margin-top:12px;color:#333336;font-size:16px}
-.bullets{margin:14px 0 0 18px;color:#333336;font-size:16px}
-.bullets li{margin-bottom:6px;padding-left:4px}
-.courses{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.courses span,.tags span{font-size:13px;padding:5px 12px;border-radius:980px;background:var(--bg-alt);color:#424245}
-.alt .courses span{background:var(--bg)}
-
-/* Projects */
-.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.card{background:var(--bg-alt);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.08)}
-.card h3{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
-.card p{color:#424245;font-size:15px;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.card .tags span{background:var(--bg)}
-
-/* Skills */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.skills-grid>div{background:var(--bg);border-radius:var(--radius);padding:28px}
-.skills-grid h3{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.skills-grid .tags{margin-top:0}
-
-/* Activities */
-.activities{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:20px}
-.activity{background:var(--bg-alt);border-radius:var(--radius);padding:30px}
-.activity h3{font-size:21px;font-weight:600;letter-spacing:-.02em}
-.activity h4{font-size:15px;font-weight:400;color:var(--muted);margin:2px 0 12px}
-.activity p{color:#424245;font-size:15px}
-
-/* Contact */
-.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px}
-.contact-form .full{grid-column:1/-1}
-.contact-form input,.contact-form textarea{font:inherit;font-size:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
-.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(92,122,86,.15)}
-.contact-form textarea{min-height:160px;resize:vertical}
-.contact-form [aria-invalid="true"]{border-color:#e30000}
-.contact-form .btn{justify-self:start}
-.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
-.form-status{font-size:15px;min-height:1.2em}
-.form-status.ok{color:#1a7f37}
-.form-status.err{color:#e30000}
-
-/* Footer */
-footer{padding:28px 0;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-footer .social a{width:32px;height:32px;background:transparent}
-footer .social svg{width:16px;height:16px}
-
-/* Reveal on scroll */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-@media (max-width:820px){
-  nav ul{display:none}
-  section{padding:80px 0}
-  .bio{grid-template-columns:1fr;gap:36px}
-  .avatar{max-width:220px}
-  .activities{grid-template-columns:1fr}
-  .contact-form{grid-template-columns:1fr}
-  .entry{padding:22px}
-  .timeline{padding-left:28px}
-  .timeline>li::before{left:-28px}
-  .details b{width:96px}
-}
-
-/* Original fonts: Jost + Cormorant Garamond */
-:root{--sans:"Jost",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif;--font:var(--sans)}
-body{letter-spacing:0;font-weight:400}
-h1,h2,h3,.brand{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
-.hero h1{font-weight:500;letter-spacing:-.02em;line-height:1.05}
-.title h2{font-weight:500;letter-spacing:-.01em}
-.card h3,.activity h3,.entry h3{font-size:26px;font-weight:500}
-.brand{font-size:22px}
-.skills-grid h3{font-family:var(--sans);font-weight:500}
-.btn,.contact-form input,.contact-form textarea{font-family:var(--sans)}
-.hero p.lead,.eyebrow{letter-spacing:0}
-
-/* Professional color: navy + soft blue */
-:root{--accent:#5c7a56;--accent-hover:#4d6848;--navy:#2e2a26;--bg-alt:#f7f5f2;--tint:#e9f0e6}
-.hero{background:radial-gradient(ellipse 70% 60% at 50% 0%,#e6efe3 0%,rgba(255,255,255,0) 70%),radial-gradient(ellipse 50% 40% at 85% 80%,#f5ece8 0%,rgba(255,255,255,0) 70%)}
-.hero h1 em{font-style:italic;color:var(--accent)}
-.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:14px}
-.title h2{color:var(--navy)}
-.title h2::after{content:"";display:block;width:44px;height:3px;border-radius:3px;background:var(--accent);margin-top:16px}
-.courses span,.tags span{background:var(--tint);color:var(--accent)}
-.alt .courses span,.card .tags span{background:#fff}
-.card{border-top:3px solid var(--accent)}
-.card:hover{box-shadow:0 14px 34px rgba(92,122,86,.12)}
-.timeline::before{background:linear-gradient(var(--accent),#d9e5d5)}
-.timeline>li::before{background:var(--accent);border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
-.when{color:var(--accent)}
-.skills-grid h3,.details b{color:var(--accent)}
-.activity{border-left:3px solid var(--accent)}
-.social a{background:var(--tint);color:var(--accent)}
-.social a:hover{background:#dbe7d7}
-footer{background:var(--navy);color:#d8d0c8;border-top:0}
-footer .social a{color:#fff}
-nav.solid{background:rgba(255,255,255,.85)}
-
-/* Motion & dynamics */
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#5c7a56,#9dbb96);z-index:60;transition:width .1s linear}
-.hero{position:relative;overflow:hidden}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);z-index:0;pointer-events:none}
-.hero::before{width:520px;height:520px;background:#e4eee1;top:-160px;left:-120px;animation:drift 18s ease-in-out infinite alternate}
-.hero::after{width:420px;height:420px;background:#f3e6e2;bottom:-140px;right:-100px;animation:drift 22s ease-in-out infinite alternate-reverse}
-.hero .wrap{position:relative;z-index:1}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,40px) scale(1.1)}100%{transform:translate(-40px,80px) scale(.95)}}
-.hero .eyebrow,.hero h1,.hero .lead,.hero .cta{opacity:0;animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
-.hero h1{animation-delay:.15s}.hero .lead{animation-delay:.3s}.hero .cta{animation-delay:.45s}
-@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.role{display:inline-block;transition:opacity .4s,transform .4s}
-.role.out{opacity:0;transform:translateY(-8px)}
-.scroll-cue{position:absolute;left:50%;bottom:28px;width:24px;height:38px;border:2px solid #aec4a8;border-radius:14px;transform:translateX(-50%);z-index:1}
-.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#5c7a56;animation:cue 1.8s infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
-nav ul a{position:relative}
-nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
-nav ul a.active{opacity:1;color:var(--accent)}
-.title h2::after{width:0;transition:width .9s cubic-bezier(.2,.7,.2,1) .2s}
-.title.seen h2::after{width:44px}
-.rise{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.rise.seen{opacity:1;transform:none}
-.card{position:relative;overflow:hidden;border-top:0}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#5c7a56,#9dbb96);transform:scaleX(.25);transform-origin:left;transition:transform .5s}
-.card:hover::before{transform:scaleX(1)}
-.card:hover{transform:translateY(-6px)}
-.tags span{transition:background .2s,color .2s,transform .2s}
-.tags span:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
-.entry,.activity,.skills-grid>div{transition:transform .3s,box-shadow .3s}
-.entry:hover,.activity:hover,.skills-grid>div:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(92,122,86,.10)}
-.timeline>li.seen::before{animation:pulse 2.4s ease-out 1}
-@keyframes pulse{0%{box-shadow:0 0 0 2px var(--accent),0 0 0 0 rgba(92,122,86,.45)}100%{box-shadow:0 0 0 2px var(--accent),0 0 0 14px rgba(92,122,86,0)}}
-.avatar img{transition:transform .6s}
-.avatar:hover img{transform:scale(1.03) rotate(-1deg)}
-.btn{transition:background .2s,transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(92,122,86,.25)}
-@media (prefers-reduced-motion:reduce){.hero::before,.hero::after,.scroll-cue::after{animation:none}.hero .eyebrow,.hero h1,.hero .lead,.hero .cta{opacity:1;animation:none}.rise{opacity:1;transform:none;transition:none}.title h2::after{width:44px;transition:none}}
-
-/* Secondary accents: sage green + dusty rose */
-:root{--sage:#8fb08a;--sage-soft:#e4eee1;--rose:#b4877d;--rose-soft:#f3e6e2}
-.hero::before{background:var(--sage-soft)}
-.hero::after{background:var(--rose-soft)}
-.progress{background:linear-gradient(90deg,#5c7a56,var(--sage),var(--rose))}
-.title h2::after{background:linear-gradient(90deg,var(--accent) 0 60%,var(--sage) 60% 80%,var(--rose) 80%)}
-.timeline::before{background:linear-gradient(var(--accent),var(--sage),var(--rose-soft))}
-.timeline>li:nth-child(2)::before{background:var(--sage);box-shadow:0 0 0 2px var(--sage)}
-.activities .activity:nth-child(2n){border-left-color:var(--sage)}
-.activities .activity:nth-child(3n){border-left-color:var(--rose)}
-.projects .card:nth-child(3n+2)::before{background:linear-gradient(90deg,var(--sage),#b9d1b4)}
-.projects .card:nth-child(3n)::before{background:linear-gradient(90deg,var(--rose),#d6b3ab)}
-.skills-grid>div:nth-child(2) h3{color:#5f8a5a}
-.skills-grid>div:nth-child(3) h3{color:var(--rose)}
-.avatar img{box-shadow:14px 14px 0 var(--sage-soft)}
-.eyebrow{color:var(--rose)}
-footer{border-top:3px solid var(--sage)}
-
-/* Maya-inspired palette: neutral grays, pale blue sections, olive details */
-:root{--accent:#757557;--accent-hover:#63634d;--text:#333333;--muted:#696969;--line:#d9d9d9;--line-soft:#ececec;--bg-alt:#f0f7ff;--tint:#f2f2ef;--navy:#2b2b2b;--sage:#757557;--rose:#757557}
-body{color:#333}
-.hero::before{background:#e3eefb}
-.hero::after{background:#eef4fb}
-.hero h1 em{color:var(--accent)}
-.eyebrow{color:var(--muted)}
-.title h2{color:#333}
-.title h2::after{background:var(--accent)}
-.btn{background:#2b2b2b;color:#fff}
-.btn:hover{background:#454545;box-shadow:0 8px 20px rgba(0,0,0,.15)}
-.btn.ghost{background:transparent;color:#333;border:1px solid #b6b6b6}
-.btn.ghost:hover{background:rgba(0,0,0,.04);border-color:#333}
-.progress{background:var(--accent)}
-.scroll-cue{border-color:#b6b6b6}.scroll-cue::after{background:var(--accent)}
-nav ul a::after{background:var(--accent)}nav ul a.active{color:var(--accent)}
-.courses span,.tags span{background:#f2f2f2;color:#454545}
-.alt .courses span,.card .tags span,.skills-grid .tags span{background:#fff}
-.tags span:hover{background:var(--accent);color:#fff}
-.card,.activity{background:#fff;border:1px solid var(--line-soft)}
-#projects .card{background:#fafafa}
-.card::before,.projects .card:nth-child(3n+2)::before,.projects .card:nth-child(3n)::before{background:var(--accent)}
-.card:hover,.entry:hover,.activity:hover,.skills-grid>div:hover{box-shadow:0 12px 30px rgba(0,0,0,.08)}
-.activity,.activities .activity:nth-child(2n),.activities .activity:nth-child(3n){border-left:3px solid var(--accent)}
-.timeline::before{background:#d9d9d9}
-.timeline>li::before,.timeline>li:nth-child(2)::before{background:#fff;border:2px solid var(--accent);box-shadow:none}
-.when{color:var(--accent)}
-.skills-grid h3,.skills-grid>div:nth-child(2) h3,.skills-grid>div:nth-child(3) h3,.details b{color:var(--accent)}
-.social a{background:#f2f2f2;color:#333}.social a:hover{background:#e6e6e6}
-.avatar img{box-shadow:none}
-a{color:var(--accent)}
-footer{background:#2b2b2b;color:#d9d9d9;border-top:0}
-footer .social a{background:transparent;color:#f0f0f0}
-.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(117,117,87,.15)}
-.hero{background:radial-gradient(ellipse 70% 60% at 50% 0%,#eef5fd 0%,rgba(255,255,255,0) 70%)}
-</style>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Geovana França","jobTitle":"Software Engineer","url":"https://geovana-franca.vercel.app/","image":"https://geovana-franca.vercel.app/images/profile.jpg","alumniOf":["Northwest University","Universidade Federal de Mato Grosso do Sul"],"sameAs":["https://www.linkedin.com/in/geovanaluiza","https://github.com/geovanaluiza"]}
+</script>
 </head>
 <body>
-<div class="progress" id="progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav id="nav" aria-label="Main">
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Geovana França</a>
-    <ul>
+    <a class="brand" href="#top" aria-label="Geovana França, back to top">Geovana <span>França</span></a>
+    <button class="toggle" id="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#education">Education</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a class="btn ghost" href="/resume">Resume</a></li>
     </ul>
   </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow"><span class="role" id="role">Software Engineer</span></p>
-    <h1>Hello, I am <em>Geovana.</em></h1>
-    <p class="lead">Full-stack developer and Computer Science student at Northwest University, building software that makes complex information simple.</p>
-    <div class="cta">
-      <a class="btn" href="#projects">View my work</a>
-      <a class="btn ghost" href="#contact">Get in touch</a>
-    </div>
-  </div>
-<span class="scroll-cue" aria-hidden="true"></span>
 </header>
 
-<main>
+<main id="main">
 
-<section id="about" class="alt">
-  <div class="wrap bio">
-    <div class="avatar"><img src="images/profile.jpg" alt="Portrait of Geovana França"></div>
-    <div class="bio-text">
-      <div class="title" style="margin-bottom:24px"><h2>About me</h2></div>
-      <p>I'm a full-stack developer and Computer Science student at Northwest University, originally from Campo Grande, Brazil. On NU's Marketing team I build React and Vue frontends, Python and Azure backends, and the tools students and staff use every day.</p>
-      <p>I love software that makes complex information simple and accessible. When I'm not coding, I'm behind the camera, leading the photography and videography team for Campus Ministries.</p>
-      <ul class="details">
-        <li><b>Name</b>Geovana França</li>
-        <li><b>School</b>Northwest University</li>
-        <li><b>Major</b>Computer Science</li>
-        <li><b>Graduating</b>December 2027</li>
-        <li><b>From</b>Campo Grande, Brazil</li>
-        <li><b>Languages</b>English, Portuguese</li>
-      </ul>
-      <div class="actions">
-        <a class="btn" href="Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
-        <div class="social">
-          <a href="https://www.linkedin.com/in/geovana-fran%C3%A7a-049692346" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-          <a href="https://github.com/geovanaluiza" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.770-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></a>
-        </div>
+<div class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow rise">Software Engineer · Kirkland, WA</p>
+    <h1 class="rise">Hello, I'm <em>Geovana.</em></h1>
+    <div class="hero-row">
+      <div>
+        <p class="lead rise">Full-stack developer and Computer Science student at Northwest University, building software that makes complex information simple.</p>
+        <p class="status rise"><i aria-hidden="true"></i>Now building software for Northwest University Marketing</p>
+      </div>
+      <div class="cta rise">
+        <a class="btn" href="#work">See my work <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
       </div>
     </div>
   </div>
-</section>
+</div>
 
-<section id="education">
+<div class="facts" aria-label="At a glance">
+  <ul class="wrap">
+    <li class="rise"><small>Currently</small><span>Software Engineer, NU Marketing</span></li>
+    <li class="rise"><small>Previously</small><span>Software Development Intern, Digix</span></li>
+    <li class="rise"><small>Graduating</small><span>B.S. Computer Science, Dec 2027</span></li>
+    <li class="rise"><small>Languages</small><span>English, Portuguese</span></li>
+  </ul>
+</div>
+
+<section id="work">
   <div class="wrap">
-    <div class="title"><h2>Education</h2></div>
-    <div class="courses">
-      <span>Data Structures &amp; Algorithms</span><span>Object-Oriented Programming</span><span>Advanced Computer Science Lab</span><span>Project Management</span>
+    <div class="head rise"><p class="num">01 — Work</p><div><h2>Selected <em>case studies</em></h2><p>How I take a problem from a first sketch to a product people use: the decisions, the dead ends and what shipped.</p></div></div>
+
+    <div class="studies">
+      <a class="study rise" href="/work/cortex">
+        <div class="shot"><img src="/images/work/cortex-home.jpg" alt="The Cortex home page: “Understand your medical images. Understand your health.” beside a chest X-ray with a highlighted area and its plain-language explanation." width="1600" height="1000" loading="lazy"></div>
+        <div class="body">
+          <span class="label">Case study 01 · Full-stack &amp; AI</span>
+          <h3>Cortex</h3>
+          <p>A cloud app that turns a medical report into plain language, so a patient walks into the appointment understanding it and with questions ready. I built it on my own over a semester, from product pitch to a live app at its own domain.</p>
+          <dl class="meta">
+            <div><b>Role</b><span>Product, design &amp; engineering</span></div>
+            <div><b>Timeline</b><span>Sep – Dec 2026</span></div>
+            <div><b>Stack</b><span>Vue 3 · Python · Azure</span></div>
+            <div><b>Status</b><span>Live at cortex.northwestu.dev</span></div>
+          </dl>
+          <span class="link">Read the case study <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+
+      <a class="study rise" href="/work/scholarship-calculator">
+        <div class="shot"><img src="/images/work/cart-results.jpg" alt="The Scholarship Cart after a student answers eight questions: eight recommended scholarships highlighted, and a cart showing annual tuition and estimated net cost." width="1600" height="967" loading="lazy"></div>
+        <div class="body">
+          <span class="label">Case study 02 · Product &amp; frontend</span>
+          <h3>Scholarship Calculator</h3>
+          <p>A “scholarship cart” for prospective Northwest University students: eight friendly questions, then every award that fits their story, what college could really cost, and the steps to claim each one.</p>
+          <dl class="meta">
+            <div><b>Role</b><span>Design &amp; development</span></div>
+            <div><b>Context</b><span>NU Marketing, 2026</span></div>
+            <div><b>Stack</b><span>HTML · CSS · JavaScript</span></div>
+            <div><b>For</b><span>Students &amp; families</span></div>
+          </dl>
+          <span class="link">Read the case study <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
     </div>
-    <ul class="timeline">
-      <li><div class="entry">
-        <span class="when">Expected December 2027</span>
-        <h3>Northwest University</h3>
-        <h4>B.S. Computer Science · Kirkland, WA</h4>
-        <p>Transferred from UFMS in Brazil to finish my Computer Science degree.</p>
-      </div></li>
-      <li><div class="entry">
-        <span class="when">2023 – 2025</span>
-        <h3>Universidade Federal de Mato Grosso do Sul</h3>
-        <h4>Computer Science · Campo Grande, Brazil</h4>
-        <p>Built my foundation in programming and software design, competed in the Brazilian Informatics Olympiad, and organized tech events with the Integra Program.</p>
-      </div></li>
-    </ul>
-  </div>
-</section>
 
-<section id="experience" class="alt">
-  <div class="wrap">
-    <div class="title"><h2>Experience</h2></div>
-    <ul class="timeline">
-      <li><div class="entry">
-        <span class="when">June 2026 – Present</span>
-        <h3>Software Engineer Student Worker</h3>
-        <h4>Northwest University · Marketing · Kirkland, WA</h4>
-        <ul class="bullets">
-          <li>Designed and built a 10-screen touchscreen app (Nuxt 3 / Vue 3) for 43-inch campus kiosks, deployed on Vercel.</li>
-          <li>Product Owner of a platform that lets non-developers update the kiosk screens; built its dashboard frontend and backend with a student team.</li>
-          <li>Organized tuition, financial-aid and program data for 10 graduate programs into an AI admissions chatbot used on live calls.</li>
-          <li>Built an interactive scholarship calculator with AI integration to help prospective students estimate their funding.</li>
-          <li>Drafted Niche.com profile updates that helped move NU from a Top 10 to a Top 6 "best college" ranking in 3 months.</li>
-          <li>Product Owner of a new International department website, built with a cross-disciplinary student team.</li>
-        </ul>
-      </div></li>
-      <li><div class="entry">
-        <span class="when">April – August 2025</span>
-        <h3>Software Development Intern</h3>
-        <h4>Digix · Brazil</h4>
-        <ul class="bullets">
-          <li>Built the React / TypeScript frontend of Aura Lovable, an AI website redesign tool that previews generated UIs next to their Tailwind CSS code.</li>
-          <li>Connected it to a Python (FastAPI) backend calling the Claude API, cutting redesign time from about a week to minutes per site (95%+ faster).</li>
-        </ul>
-      </div></li>
-    </ul>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="wrap">
-    <div class="title"><h2>Projects</h2><p>A selection of things I've built.</p></div>
+    <div class="more-title rise"><h3>More projects</h3><p>Work from my job, internship and classes.</p></div>
     <div class="projects">
-      <article class="card">
-        <h3>Cortex</h3>
-        <p>An AI medical report interpreter on Azure: patients upload exam results and get a plain-language explanation. I built the backend, role-based access control, Key Vault security, and CI/CD.</p>
-        <div class="tags"><span>Azure OpenAI</span><span>Python</span><span>CI/CD</span></div>
-      </article>
-      <article class="card">
+      <article class="card rise">
+        <p class="idx">03</p>
         <h3>Campus Touchscreen Kiosk</h3>
         <p>A 10-screen interactive app for NU's 43-inch campus kiosks, plus a dashboard so staff can update content without code.</p>
         <div class="tags"><span>Nuxt 3</span><span>Vue 3</span><span>Vercel</span></div>
       </article>
-      <article class="card">
+      <article class="card rise">
+        <p class="idx">04</p>
         <h3>Aura Lovable</h3>
         <p>An AI-powered tool at Digix that redesigns company websites in minutes, following the Aura Design System.</p>
         <div class="tags"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>Claude API</span></div>
       </article>
-      <article class="card">
-        <h3>Scholarship Calculator</h3>
-        <p>An interactive tool that helps prospective NU students estimate their 2027–28 scholarship funding.</p>
-        <div class="tags"><span>JavaScript</span><span>AI integration</span></div>
-      </article>
-      <article class="card">
+      <article class="card rise">
+        <p class="idx">05</p>
         <h3>STAR Project</h3>
         <p>A Scrum team project closing an accessibility gap in chapel livestreams. As designer, I built the workflow in Figma with a UML use case diagram and a 21-step storyboard.</p>
         <div class="tags"><span>Figma</span><span>UML</span><span>Scrum</span></div>
       </article>
-      <article class="card">
+      <article class="card rise">
+        <p class="idx">06</p>
         <h3>Remote Therapy App</h3>
         <p>A mobile app concept connecting low-income communities with Psychology students for remote therapy, with LGPD-compliant patient data handling.</p>
         <div class="tags"><span>Figma</span><span>UML</span><span>Data privacy</span></div>
       </article>
-      <article class="card">
+      <article class="card rise">
+        <p class="idx">07</p>
         <h3>RPG Combat Game</h3>
         <p>A turn-based combat game in Java built around OOP principles: inheritance, polymorphism and encapsulation.</p>
         <div class="tags"><span>Java</span><span>OOP</span><span>UML</span></div>
       </article>
-      <article class="card">
+      <article class="card rise">
+        <p class="idx">08</p>
         <h3>Mentor Teacher Training Site</h3>
         <p>A training module website I set up, deploy and maintain for NU, including a move to a new URL with redirects.</p>
         <div class="tags"><span>HTML/CSS</span><span>Deployment</span></div>
@@ -435,38 +155,129 @@ footer .social a{background:transparent;color:#f0f0f0}
   </div>
 </section>
 
-<section id="skills" class="alt">
-  <div class="wrap">
-    <div class="title"><h2>Skills</h2></div>
-    <div class="skills-grid">
-      <div><h3>Frontend</h3><div class="tags"><span>React</span><span>Vue.js</span><span>Nuxt.js</span><span>TypeScript</span><span>JavaScript</span><span>HTML/CSS</span><span>Tailwind CSS</span><span>Figma</span></div></div>
-      <div><h3>Backend</h3><div class="tags"><span>Python</span><span>FastAPI</span><span>Java</span><span>C++</span><span>C</span><span>Claude API</span><span>Azure OpenAI</span></div></div>
-      <div><h3>Data</h3><div class="tags"><span>SQL</span><span>PostgreSQL</span><span>MySQL</span><span>Data modeling</span><span>Access control</span><span>LGPD</span></div></div>
-      <div><h3>Cloud &amp; Practices</h3><div class="tags"><span>Azure</span><span>Vercel</span><span>CI/CD</span><span>Git/GitHub</span><span>UML</span><span>Scrum</span><span>Jira</span></div></div>
+<section id="about" class="alt">
+  <div class="wrap about">
+    <figure class="portrait rise">
+      <img src="/images/profile.jpg" alt="Portrait of Geovana França" width="960" height="1200" loading="lazy">
+    </figure>
+    <div class="about-text">
+      <p class="num rise" style="border:0;padding:0">02 — About</p>
+      <h2 class="rise">Making complex information <em>simple</em></h2>
+      <p class="rise">I'm a full-stack developer and Computer Science student at Northwest University, originally from Campo Grande, Brazil. On NU's Marketing team I build React and Vue frontends, Python and Azure backends, and the tools students and staff use every day.</p>
+      <p class="rise">I love software that makes complex information simple and accessible. When I'm not coding, I'm behind the camera, leading the photography and videography team for Campus Ministries.</p>
+      <dl class="details rise">
+        <div><dt>School</dt><dd>Northwest University</dd></div>
+        <div><dt>Major</dt><dd>Computer Science</dd></div>
+        <div><dt>Graduating</dt><dd>December 2027</dd></div>
+        <div><dt>From</dt><dd>Campo Grande, Brazil</dd></div>
+        <div><dt>Based in</dt><dd>Kirkland, WA</dd></div>
+        <div><dt>Languages</dt><dd>English, Portuguese</dd></div>
+      </dl>
+      <div class="actions rise">
+        <a class="btn" href="/resume">View my resume <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/geovanaluiza" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a href="https://github.com/geovanaluiza" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="extracurriculars">
+<section id="experience">
   <div class="wrap">
-    <div class="title"><h2>Leadership &amp; Activities</h2></div>
+    <div class="head rise"><p class="num">03 — Experience</p><h2>Where I've <em>worked</em></h2></div>
+    <ul class="rows">
+      <li class="rise">
+        <p class="when"><b>June 2026 – Present</b>Kirkland, WA</p>
+        <div>
+          <h3>Software Engineer Student Worker</h3>
+          <h4>Northwest University · Marketing</h4>
+          <ul class="bullets">
+            <li>Designed and built a 10-screen touchscreen app (Nuxt 3 / Vue 3) for 43-inch campus kiosks, deployed on Vercel.</li>
+            <li>Product Owner of a platform that lets non-developers update the kiosk screens; built its dashboard frontend and backend with a student team.</li>
+            <li>Organized tuition, financial-aid and program data for 10 graduate programs into an AI admissions chatbot used on live calls.</li>
+            <li>Built an interactive scholarship calculator to help prospective students estimate their funding (<a class="link" href="/work/scholarship-calculator">case study</a>).</li>
+            <li>Drafted Niche.com profile updates that helped move NU from a Top 10 to a Top 6 "best college" ranking in 3 months.</li>
+            <li>Product Owner of a new International department website, built with a cross-disciplinary student team.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="rise">
+        <p class="when"><b>April – August 2025</b>Brazil</p>
+        <div>
+          <h3>Software Development Intern</h3>
+          <h4>Digix</h4>
+          <ul class="bullets">
+            <li>Built the React / TypeScript frontend of Aura Lovable, an AI website redesign tool that previews generated UIs next to their Tailwind CSS code.</li>
+            <li>Connected it to a Python (FastAPI) backend calling the Claude API, cutting redesign time from about a week to minutes per site (95%+ faster).</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="education" class="alt">
+  <div class="wrap">
+    <div class="head rise"><p class="num">04 — Education</p><h2>Where I <em>study</em></h2></div>
+    <ul class="rows">
+      <li class="rise">
+        <p class="when"><b>Expected December 2027</b>Kirkland, WA</p>
+        <div>
+          <h3>Northwest University</h3>
+          <h4>B.S. Computer Science</h4>
+          <p>Transferred from UFMS in Brazil to finish my Computer Science degree.</p>
+        </div>
+      </li>
+      <li class="rise">
+        <p class="when"><b>2023 – 2025</b>Campo Grande, Brazil</p>
+        <div>
+          <h3>Universidade Federal de Mato Grosso do Sul</h3>
+          <h4>Computer Science</h4>
+          <p>Built my foundation in programming and software design, competed in the Brazilian Informatics Olympiad, and organized tech events with the Integra Program.</p>
+        </div>
+      </li>
+    </ul>
+    <div class="coursework rise">
+      <small>Coursework</small>
+      <p>Data Structures &amp; Algorithms · Object-Oriented Programming · Advanced Computer Science Lab · Project Management</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="head rise"><p class="num">05 — Skills</p><h2>What I <em>work with</em></h2></div>
+    <div class="skills">
+      <div class="rise"><h3>Frontend</h3><p><span>React</span><span>Vue.js</span><span>Nuxt.js</span><span>TypeScript</span><span>JavaScript</span><span>HTML/CSS</span><span>Tailwind CSS</span><span>Figma</span></p></div>
+      <div class="rise"><h3>Backend</h3><p><span>Python</span><span>FastAPI</span><span>Java</span><span>C++</span><span>C</span><span>Claude API</span><span>Azure OpenAI</span></p></div>
+      <div class="rise"><h3>Data</h3><p><span>SQL</span><span>PostgreSQL</span><span>MySQL</span><span>Data modeling</span><span>Access control</span><span>LGPD</span></p></div>
+      <div class="rise"><h3>Cloud &amp; Practices</h3><p><span>Azure</span><span>Vercel</span><span>CI/CD</span><span>Git/GitHub</span><span>UML</span><span>Scrum</span><span>Jira</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership" class="alt">
+  <div class="wrap">
+    <div class="head rise"><p class="num">06 — Leadership</p><h2>Leadership &amp; <em>activities</em></h2></div>
     <div class="activities">
-      <div class="activity">
+      <div class="activity rise">
         <h3>Photography &amp; Videography</h3>
         <h4>Student Leader · Campus Ministries</h4>
         <p>I coordinate a team of 7–10 volunteer photographers and videographers across every ministry project and event this year.</p>
       </div>
-      <div class="activity">
+      <div class="activity rise">
         <h3>Dunamis Pockets</h3>
         <h4>Founder &amp; President</h4>
         <p>I founded and lead NU's chapter of Dunamis Pockets, a student-led campus ministry movement that began in Brazil, with a community of 5–15 members.</p>
       </div>
-      <div class="activity">
+      <div class="activity rise">
         <h3>University Ambassador</h3>
         <h4>Church Partner Representative</h4>
         <p>I represent NU alongside the university president at partner churches, run an information booth for prospective students, and lead campus tours.</p>
       </div>
-      <div class="activity">
+      <div class="activity rise">
         <h3>Children's Ministry</h3>
         <h4>Volunteer · Igreja Batista Memorial · 2019 – 2025</h4>
         <p>For six years I led children's activities and mentored girls at my church in Brazil.</p>
@@ -475,16 +286,24 @@ footer .social a{background:transparent;color:#f0f0f0}
   </div>
 </section>
 
-<section id="contact" class="alt">
-  <div class="wrap">
-    <div class="title"><h2>Get in touch</h2><p>Have a question or an opportunity? I'd love to hear from you.</p></div>
-    <form class="contact-form" id="contactForm">
-      <input name="name" placeholder="Your name" required aria-label="Your name">
-      <input name="email" type="email" placeholder="Your email" required aria-label="Your email">
-      <input class="full" name="subject" placeholder="Subject" aria-label="Subject">
-      <textarea class="full" name="message" placeholder="Your message" required aria-label="Your message"></textarea>
+<section id="contact">
+  <div class="wrap contact">
+    <div class="intro rise">
+      <p class="num" style="border:0;padding:0">07 — Contact</p>
+      <h2>Let's <em>talk.</em></h2>
+      <p>Have a question or an opportunity? I'd love to hear from you. I read every message and usually reply within a couple of days.</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/geovanaluiza" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        <a href="https://github.com/geovanaluiza" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+      </div>
+    </div>
+    <form class="contact-form rise" id="contactForm" novalidate>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required maxlength="100"><span class="msg" id="e-name"></span></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"><span class="msg" id="e-email"></span></div>
+      <div class="field full"><label for="f-subject">Subject <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="f-subject" name="subject" maxlength="200"><span class="msg" id="e-subject"></span></div>
+      <div class="field full"><label for="f-message">Message</label><textarea id="f-message" name="message" required maxlength="5000"></textarea><span class="msg" id="e-message"></span></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn full" type="submit">Send Message</button>
+      <button class="btn full" type="submit">Send message <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <p class="form-status full" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -494,86 +313,17 @@ footer .social a{background:transparent;color:#f0f0f0}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Geovana França<span class="views" id="views"></span></span>
-    <div class="social">
-      <a href="https://www.linkedin.com/in/geovana-fran%C3%A7a-049692346" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-      <a href="https://github.com/geovanaluiza" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.290-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></a>
-    </div>
+    <a class="brand" href="#top">Geovana <span>França</span></a>
+    <nav aria-label="Footer">
+      <a href="https://www.linkedin.com/in/geovanaluiza" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/geovanaluiza" target="_blank" rel="noopener">GitHub</a>
+      <a href="/resume">Resume</a>
+      <a href="https://github.com/geovanaluiza/portfolio" target="_blank" rel="noopener">Site source</a>
+    </nav>
+    <span>© <span id="year">2026</span> Geovana França<span id="views"></span></span>
   </div>
 </footer>
 
-<script>
-// ── NAV SOLID ──────────────────────────────────────────────────
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
-
-// ── VIEWS COUNTER ──────────────────────────────────────────────
-fetch('/api/views',{method:'POST'})
-  .then(r=>r.json())
-  .then(d=>{if(d.views){document.getElementById('views').textContent=d.views.toLocaleString()+' visits'}})
-  .catch(()=>{});
-
-// ── CONTACT FORM ───────────────────────────────────────────────
-document.getElementById('contactForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const form=e.target;
-  const status=document.getElementById('formStatus');
-  const btn=form.querySelector('button[type=submit]');
-  status.textContent='';status.className='';
-  // clear old invalid
-  form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
-  const data=Object.fromEntries(new FormData(form));
-  btn.disabled=true;btn.textContent='Sending…';
-  try{
-    const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    const json=await res.json().catch(()=>({}));
-    if(res.ok){
-      status.className='ok';status.textContent="Message sent! I'll get back to you soon.";
-      form.reset();
-    }else if(res.status===422&&json.fields){
-      status.className='err';status.textContent=json.error||'Please check the highlighted fields.';
-      Object.keys(json.fields).forEach(k=>{const el=form.querySelector('[name='+k+']');if(el)el.setAttribute('aria-invalid','true')});
-    }else{
-      status.className='err';status.textContent=json.error||'Something went wrong. Please try again.';
-    }
-  }catch{
-    status.className='err';status.textContent='Network error. Please try again.';
-  }finally{
-    btn.disabled=false;btn.textContent='Send Message';
-  }
-});
-
-// ── REVEAL ON SCROLL ───────────────────────────────────────────
-if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const obs=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add('in');obs.unobserve(entry.target)}
-    });
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach((el,i)=>{
-    el.style.setProperty('--d',i%6+'');
-    obs.observe(el);
-  });
-}else{
-  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
-}
-</script>
-<script>
-(function(){
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bar=document.getElementById('progress');
-  function onScroll(){var h=document.documentElement;var p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);bar.style.width=(p*100)+'%';}
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-  var groups=['.projects .card','.activities .activity','.skills-grid > div','.timeline > li','.courses span','.details li'];
-  groups.forEach(function(sel){document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('rise');el.style.transitionDelay=(i%6)*80+'ms';});});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});},{threshold:.15});
-  document.querySelectorAll('.rise,.title').forEach(function(el){io.observe(el);});
-  var links=document.querySelectorAll('nav ul a');
-  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
-  document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
-  var roles=['Software Engineer','Full-Stack Developer','Computer Science Student','Product Owner'];var r=0;var el=document.getElementById('role');
-  if(el&&!reduce){setInterval(function(){el.classList.add('out');setTimeout(function(){r=(r+1)%roles.length;el.textContent=roles[r];el.classList.remove('out');},400);},2800);}
-})();
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>

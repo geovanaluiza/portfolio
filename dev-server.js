@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png", ".pdf": "application/pdf", ".svg": "image/svg+xml" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png", ".pdf": "application/pdf", ".svg": "image/svg+xml", ".json": "application/json" };
 const port = Number(process.env.PORT || 3000);
 
 http.createServer(async (req, res) => {
@@ -30,6 +30,11 @@ http.createServer(async (req, res) => {
     res.end(data);
   } catch {
     res.statusCode = 404;
-    res.end("Not found");
+    try {
+      res.setHeader("Content-Type", types[".html"]);
+      res.end(await fs.readFile(path.join(root, "public", "404.html")));
+    } catch {
+      res.end("Not found");
+    }
   }
 }).listen(port, () => console.log(`Portfolio running at http://localhost:${port}`));

@@ -8,7 +8,10 @@ My personal portfolio site, with a static frontend and a serverless backend on V
 
 | Part | What it does |
 | --- | --- |
-| `public/index.html` | The portfolio page |
+| `public/index.html` | Home page: hero, case studies, about, experience, education, skills, leadership and contact form |
+| `public/work/*.html` | Case studies at `/work/cortex` and `/work/scholarship-calculator` |
+| `public/resume.html` | The resume at `/resume`; it prints to the one-page `Resume.pdf` |
+| `public/styles.css`, `public/site.js` | Shared styles (light and dark) and behaviour (menu, reveal on scroll, contact form) |
 | `public/admin.html` | Password-protected inbox at `/admin` for reading contact messages |
 | `api/contact.js` | `POST /api/contact` validates and saves contact form messages to Postgres, with spam protection (honeypot field and a per-visitor rate limit) |
 | `api/messages.js` | `GET / PATCH / DELETE /api/messages` lists, marks as read and deletes messages (admin only, Bearer token) |
@@ -32,3 +35,15 @@ DATABASE_URL=postgres://... ADMIN_PASSWORD=... npm run dev
 ```
 
 Then open http://localhost:3000.
+
+## Tests
+
+```bash
+npm test
+```
+
+Covers the contact form's validation, the admin password check, and every page: each internal link, image, script and stylesheet must exist, and every image needs alt text.
+
+## Updating the resume
+
+Edit `public/resume.html`, then print it to `public/Resume.pdf` (browser print, Letter size, no headers or footers). The page's print styles lay it out on one page.

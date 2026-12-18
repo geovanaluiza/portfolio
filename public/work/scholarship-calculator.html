@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Scholarship Calculator · Case study · Geovana França</title>
+<meta name="description" content="How I designed a “scholarship cart” that helps prospective Northwest University students find the awards that fit them and see what college could really cost.">
+<link rel="canonical" href="https://geovana-franca.vercel.app/work/scholarship-calculator">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://geovana-franca.vercel.app/work/scholarship-calculator">
+<meta property="og:title" content="Scholarship Calculator · Case study by Geovana França">
+<meta property="og:description" content="Eight friendly questions, every award that fits, and what college could really cost.">
+<meta property="og:image" content="https://geovana-franca.vercel.app/images/work/cart-results.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M14 8H2M7 3 2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Geovana <span>França</span></a>
+    <button class="toggle" id="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="/#work" class="active">Work</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a class="btn ghost" href="/resume">Resume</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="cs-hero">
+    <div class="wrap">
+      <a class="back rise" href="/#work"><svg aria-hidden="true"><use href="#i-back"/></svg>All work</a>
+      <span class="label rise">Case study 02 · Product &amp; frontend</span>
+      <h1 class="rise">Scholarship Calculator</h1>
+      <p class="lead rise">Turning a long list of scholarships into a short, personal answer: what a student will likely receive, what college could really cost, and what to do next.</p>
+      <dl class="cs-meta rise">
+        <div><dt>My role</dt><dd>Design and front-end development</dd></div>
+        <div><dt>Context</dt><dd>Northwest University Marketing, 2026</dd></div>
+        <div><dt>Stack</dt><dd>HTML, CSS and plain JavaScript; no build step</dd></div>
+        <div><dt>For</dt><dd>Prospective students and their families</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap rise">
+    <div class="cs-cover">
+      <img src="/images/work/cart-intake.jpg" alt="The Scholarship Cart welcome screen: “Your Scholarship Cart”, annual tuition of $36,000, 25+ scholarships, and an admissions counselor asking the first question." width="1600" height="1000">
+    </div>
+  </div>
+
+  <section class="cs-section first">
+    <div class="wrap cs-grid">
+      <span class="label">The problem</span>
+      <div>
+        <h2>The money is there. <em>Finding it is the hard part.</em></h2>
+        <p>Northwest University offers more than 25 scholarships for the 2027–28 year, against an estimated tuition of $36,000. They come with rules: a student receives <strong>one</strong> main academic award, <strong>one</strong> affiliation award, <strong>up to two</strong> talent awards, and so on. First-year and transfer students have different lists.</p>
+        <p>On a web page, that is a long list with fine print. A high-school senior and their parents have to work out three things alone: which awards apply to them, how they combine, and what the final number is.</p>
+        <blockquote class="pull">The goal: make finding aid feel like filling a cart, not filling out a form.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">The idea</span>
+      <div>
+        <h2>A conversation, then a <em>shopping cart</em></h2>
+        <p>Everyone already knows how a shopping cart works: you add things, the total updates, you check out. I borrowed that model and put a short conversation in front of it, so the cart opens already personalized.</p>
+        <ol class="steps">
+          <li><b>Ask</b><span>Eight questions, one at a time, in the voice of an admissions counselor, with a progress bar and a “skip, I'll browse” exit.</span></li>
+          <li><b>Recommend</b><span>Their answers are summarized back as chips, and every award that fits is marked “Recommended for you”, with a count and an estimated total.</span></li>
+          <li><b>Build the cart</b><span>Students add awards; the cart enforces each category's rule and shows the percentage of tuition covered and the net cost, live.</span></li>
+          <li><b>Plan</b><span>“See my action plan” turns the cart into numbered steps: apply, file the FAFSA with NU's school code, then what each award needs.</span></li>
+          <li><b>Ask anything</b><span>An assistant answers common questions about majors, applying, aid and visits, and hands off to the admissions team when it doesn't know.</span></li>
+        </ol>
+        <figure class="figure">
+          <img src="/images/work/cart-question.jpg" alt="Question five of eight: “Got any talents or skills to show off? You can pick up to 2!”, with options from music to athletics. Worship team music is selected." width="1600" height="1000" loading="lazy">
+          <figcaption>One question at a time. Each answer is a large, friendly button, and multi-select questions say their limit up front.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">Design decisions</span>
+      <div>
+        <h2>Small choices that <em>lower the stress</em></h2>
+        <div class="decisions">
+          <article class="decision rise">
+            <h3>Ask roughly, not exactly</h3>
+            <p>GPA is asked as a range (“3.5 – 3.79”), with “Roughly, no need to be exact!” and a “Below 3.0 / Not sure” option. A student shouldn't have to find a transcript, or feel judged, to get an answer.</p>
+          </article>
+          <article class="decision rise">
+            <h3>Put the rules inside the interface</h3>
+            <p>Instead of fine print, every category states its rule in its header (“Pick ONE”, “Pick up to TWO”) and the cart enforces it. In my test run, all eight recommendations were highlighted, but only the four that can actually be combined went into the cart.</p>
+          </article>
+          <article class="decision rise">
+            <h3>Be honest about the number</h3>
+            <p>Every total is labelled an estimate (“Actual award confirmed by Financial Aid”) and links to the official scholarship page. A worked example shows a realistic range for a typical student, so the tool builds trust instead of over-promising.</p>
+          </article>
+        </div>
+        <figure class="figure">
+          <img src="/images/work/cart-profile.jpg" alt="After the questions: a summary of the student's answers as chips (First-Year, 3.5–3.79, Dual Enrollment, 1 visit, Worship Music, Partner church, On campus, Need-based) and a banner: 8 recommendations, $49,500 estimated total." width="1600" height="625" loading="lazy">
+          <figcaption>The answers come back as a summary the student can check and edit, followed by what is likely theirs.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">Outcome</span>
+      <div>
+        <h2>From $36,000 to a <em>real number</em></h2>
+        <p>In one test profile (a first-year student with a 3.5 GPA, dual-enrollment credit, worship music and a partner church), the cart brought the estimated cost from <strong>$36,000 to $11,500 a year</strong>, 68% of tuition covered, with a step-by-step plan to claim it.</p>
+        <div class="stats">
+          <div><b>8</b><span>questions to a personal answer</span></div>
+          <div><b>25+</b><span>scholarships, with their stacking rules built in</span></div>
+          <div><b>2</b><span>catalogs, for first-year and transfer students</span></div>
+          <div><b>0</b><span>dependencies: one fast page, nothing to install</span></div>
+        </div>
+        <figure class="figure" style="max-width:560px">
+          <img src="/images/work/cart-plan.jpg" alt="The action plan: “$24,500 saved (68% covered)” and numbered steps: apply to NU, complete the FAFSA with NU's school code 003799, then each scholarship's requirements." width="1076" height="1200" loading="lazy">
+          <figcaption>The action plan turns a cart into a to-do list.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">Next iteration</span>
+      <div>
+        <h2>What I'd <em>improve next</em></h2>
+        <div class="learned">
+          <div class="rise"><h3>Group the plan by award</h3><p>The action plan lists each requirement as its own step, so one award can appear twice. Grouping the steps under each award would make the list shorter and clearer.</p></div>
+          <div class="rise"><h3>Explain the gap</h3><p>The recommended total can exceed what fits in the cart. A short note on why (“only one academic award applies”) would turn a confusing number into a teaching moment.</p></div>
+          <div class="rise"><h3>Test with families</h3><p>The next step is watching real students and parents use it, and measuring whether it leads to more applications and FAFSA filings.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="next-study" href="/work/cortex">
+    <div class="wrap">
+      <span class="label">Next case study</span>
+      <strong>Cortex <svg aria-hidden="true"><use href="#i-arrow"/></svg></strong>
+    </div>
+  </a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/">Geovana <span>França</span></a>
+    <nav aria-label="Footer">
+      <a href="https://www.linkedin.com/in/geovanaluiza" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/geovanaluiza" target="_blank" rel="noopener">GitHub</a>
+      <a href="/resume">Resume</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <span>© <span id="year">2026</span> Geovana França</span>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

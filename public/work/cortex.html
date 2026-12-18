@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Cortex · Case study · Geovana França</title>
+<meta name="description" content="How I designed and built Cortex, a cloud app that explains medical imaging reports in plain language: the problem, the process, the decisions and what shipped.">
+<link rel="canonical" href="https://geovana-franca.vercel.app/work/cortex">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://geovana-franca.vercel.app/work/cortex">
+<meta property="og:title" content="Cortex · Case study by Geovana França">
+<meta property="og:description" content="A cloud app that turns a medical report into plain language, so a patient walks into the appointment prepared.">
+<meta property="og:image" content="https://geovana-franca.vercel.app/images/work/cortex-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M14 8H2M7 3 2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Geovana <span>França</span></a>
+    <button class="toggle" id="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="/#work" class="active">Work</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a class="btn ghost" href="/resume">Resume</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="cs-hero">
+    <div class="wrap">
+      <a class="back rise" href="/#work"><svg aria-hidden="true"><use href="#i-back"/></svg>All work</a>
+      <span class="label rise">Case study 01 · Full-stack &amp; AI</span>
+      <h1 class="rise">Cortex</h1>
+      <p class="lead rise">Helping patients understand their medical imaging reports, so they walk into the doctor's office knowing what the report says and what to ask.</p>
+      <dl class="cs-meta rise">
+        <div><dt>My role</dt><dd>Everything: product, design, backend, frontend, cloud</dd></div>
+        <div><dt>Timeline</dt><dd>September – December 2026<br>Six two-week sprints</dd></div>
+        <div><dt>Stack</dt><dd>Vue 3, Python on Azure Functions, Table &amp; Blob Storage, Azure OpenAI</dd></div>
+        <div><dt>Live</dt><dd><a href="https://cortex.northwestu.dev" target="_blank" rel="noopener">cortex.northwestu.dev</a></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap rise">
+    <div class="cs-cover duo">
+      <img src="/images/work/cortex-home.jpg" alt="The Cortex home page on a laptop: the headline “Understand your medical images. Understand your health.” beside a chest X-ray. Moving over the scan highlights an area and explains it in plain words." width="1600" height="1000">
+      <img src="/images/work/cortex-phone.jpg" alt="The Cortex home page on a phone." width="554" height="1200">
+    </div>
+  </div>
+
+  <section class="cs-section first">
+    <div class="wrap cs-grid">
+      <span class="label">The problem</span>
+      <div>
+        <h2>A report written for doctors, <em>read by patients</em></h2>
+        <p>After an X-ray, an MRI or a CT scan, patients often read the radiologist's report before they see their doctor. It is full of terms like <strong>“pulmonary nodule”</strong> or <strong>“ground-glass opacity”</strong>, and they are left alone with it, anxious, searching the internet and imagining the worst.</p>
+        <p>Cortex is for that person, in the days between the exam and the follow-up appointment.</p>
+        <blockquote class="pull">“Medical language is confusing and often frightening to read on your own. I wanted to build something that takes that anxiety down a notch.”</blockquote>
+        <p>At the product pitch I committed Cortex to three jobs:</p>
+        <ol class="steps">
+          <li><b>Explore</b><span>Explain what an exam is before the patient goes in: what it's for, how to prepare, what to expect.</span></li>
+          <li><b>Understand</b><span>Translate the jargon in a report into plain language the patient can actually follow.</span></li>
+          <li><b>Prepare</b><span>Help them walk into the appointment with a checklist of questions worth asking.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">Process</span>
+      <div>
+        <h2>From a pitch to a <em>live product</em></h2>
+        <p>The course ran like a product team: every two weeks a kickoff, a build lab, a design review, and a demo of the deployed app, never slides. I wrote each important decision down as an architecture decision record (ADR) before building it, with the alternatives I turned down.</p>
+        <ol class="steps">
+          <li><b>Sep 3 · Foundation</b><span>A live app at my own domain from day one, redeployed by GitHub Actions on every push.</span></li>
+          <li><b>Sep 29 · Product pitch</b><span>Committed to who Cortex is for and the three things it must do.</span></li>
+          <li><b>Oct 13 · Architecture review</b><span>Presented the data model, roles and API, defended with my first ADRs in front of the class.</span></li>
+          <li><b>Oct – Nov · Sprints</b><span>Google sign-in with admin approval, profiles, My Journey, notifications by email and in-app, the interactive report.</span></li>
+          <li><b>Nov · AI feature</b><span>“Explain my report” with Azure OpenAI, designed around what can go wrong (below).</span></li>
+          <li><b>Dec 10 · Acceptance</b><span>Every milestone checked as one product on the live site, then a final talk on Dec 17.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">Architecture</span>
+      <div>
+        <h2>Small, <em>serverless</em> and free to run</h2>
+        <p>Everything except the AI calls runs on free tiers. Each member's data is stored under their own ID, so “show me my notes” or “my saved questions” is one fast lookup, and a member can never reach someone else's rows. A note written on a phone and one written on a laptop are separate rows, so neither overwrites the other.</p>
+        <figure class="diagram" aria-label="Cortex architecture diagram">
+          <p class="swipe" aria-hidden="true">Swipe to see the whole diagram →</p>
+          <svg viewBox="0 0 960 430" role="img" aria-labelledby="arch-t arch-d">
+            <title id="arch-t">How Cortex fits together</title>
+            <desc id="arch-d">The patient's browser runs a Vue 3 app served by Azure Static Web Apps, which forwards API calls to Python Azure Functions. The functions read and write Table Storage and Blob Storage, call Azure OpenAI and send email through Resend. Google provides sign-in, Key Vault holds the secrets, and GitHub Actions deploys on every push.</desc>
+            <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+            <!-- wires -->
+            <path class="wire" d="M190 215 H248" marker-end="url(#ah)"/>
+            <text class="wire-label" x="198" y="206">HTTPS</text>
+            <path class="wire" d="M430 215 H488" marker-end="url(#ah)"/>
+            <text class="wire-label" x="436" y="206">/api</text>
+            <path class="wire" d="M105 180 V120 Q105 72 150 72 H248" marker-end="url(#ah)"/>
+            <text class="wire-label" x="118" y="64">ID token</text>
+            <path class="wire" d="M190 362 H300 Q340 362 340 300 V252" marker-end="url(#ah)"/>
+            <text class="wire-label" x="200" y="354">deploy on push</text>
+            <path class="wire" d="M585 330 V252" marker-end="url(#ah)"/>
+            <text class="wire-label" x="594" y="300">secrets</text>
+            <path class="wire" d="M680 200 Q712 200 712 150 V82 Q712 62 744 62" marker-end="url(#ah)"/>
+            <path class="wire" d="M680 208 Q722 208 722 170 V152 Q722 152 744 152" marker-end="url(#ah)"/>
+            <path class="wire" d="M680 222 Q722 222 722 242 Q722 242 744 242" marker-end="url(#ah)"/>
+            <path class="wire" d="M680 232 Q712 232 712 280 V312 Q712 332 744 332" marker-end="url(#ah)"/>
+            <!-- boxes -->
+            <rect class="box" x="20" y="180" width="170" height="72" rx="6"/>
+            <text x="36" y="210">Patient's browser</text><text class="sub" x="36" y="232">Vue 3 · Vite</text>
+            <rect class="box" x="250" y="40" width="180" height="64" rx="6"/>
+            <text x="266" y="68">Google Sign-In</text><text class="sub" x="266" y="88">verified by the API</text>
+            <rect class="box" x="250" y="180" width="180" height="72" rx="6"/>
+            <text x="266" y="210">Static Web Apps</text><text class="sub" x="266" y="232">hosts the app, routes /api</text>
+            <rect class="box hl" x="490" y="172" width="190" height="88" rx="6"/>
+            <text x="506" y="204">Azure Functions</text><text class="sub" x="506" y="226">Python API · roles,</text><text class="sub" x="506" y="244">limits, validation</text>
+            <rect class="box" x="20" y="330" width="170" height="64" rx="6"/>
+            <text x="36" y="358">GitHub Actions</text><text class="sub" x="36" y="378">tests, then deploy</text>
+            <rect class="box" x="490" y="330" width="190" height="64" rx="6"/>
+            <text x="506" y="358">Key Vault</text><text class="sub" x="506" y="378">API keys and secrets</text>
+            <rect class="box" x="746" y="30" width="194" height="64" rx="6"/>
+            <text x="762" y="58">Table Storage</text><text class="sub" x="762" y="78">users, journeys, notes</text>
+            <rect class="box" x="746" y="120" width="194" height="64" rx="6"/>
+            <text x="762" y="148">Blob Storage</text><text class="sub" x="762" y="168">avatars, report photos</text>
+            <rect class="box hl" x="746" y="210" width="194" height="64" rx="6"/>
+            <text x="762" y="238">Azure OpenAI</text><text class="sub" x="762" y="258">explains the report</text>
+            <rect class="box" x="746" y="300" width="194" height="64" rx="6"/>
+            <text x="762" y="328">Resend</text><text class="sub" x="762" y="348">email from my domain</text>
+          </svg>
+          <figcaption style="font-size:14px;color:var(--muted);margin-top:16px">Cortex end to end. The two highlighted parts carry the product: the API that guards every member's data, and the model that explains the report.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">Key decisions</span>
+      <div>
+        <h2>Three calls that <em>shaped</em> Cortex</h2>
+        <p>These decisions came from looking at what could go wrong for a worried patient, and once from looking at what actually broke in production.</p>
+        <div class="decisions">
+          <article class="decision rise">
+            <span class="label">ADR 0013 · AI</span>
+            <h3 style="margin-top:10px">The AI explains what the doctor wrote. It never reads the scan.</h3>
+            <p>A member pastes a report or adds a photo of one, presses a button, and the model explains it in plain English with questions for their doctor. Reading the X-ray image itself would have been the most impressive demo, but it amounts to a diagnosis, and a confident wrong answer about a scan is the worst thing this app could do to a patient.</p>
+            <div class="why">
+              <div><small>Guardrails</small><p>The model has to answer in a fixed format, and a line is kept only if its text actually appears in the report. Every call goes through a limit per member and a daily ceiling for the app.</p></div>
+              <div><small>When it's wrong</small><p>The text the model read sits beside its explanation, so the member can fix a misread word and ask again. Results are labelled “Made by AI, check with your doctor.”</p></div>
+            </div>
+          </article>
+          <article class="decision rise">
+            <span class="label">ADR 0003 · Debugging</span>
+            <h3 style="margin-top:10px">When production disagreed with the tests</h3>
+            <p>Sign-in passed every test, but on the live site every member looked signed out. I decoded the token the API actually received and found it wasn't mine: Azure's proxy replaces the <code>Authorization</code> header with its own internal token. In a second case, every route under <code>/admin</code> returned 404. A do-nothing test route proved Azure Functions reserves that path for itself.</p>
+            <div class="why">
+              <div><small>Decision</small><p>The session travels in a custom <code>X-Session-Token</code> header, and admin routes live under <code>/manage</code>. The permission checks themselves didn't change.</p></div>
+              <div><small>Turned down</small><p>Putting the token in the URL would also have worked, but URLs end up in logs and browser history. Switching to Azure's paid login would have meant giving up the free tier.</p></div>
+            </div>
+          </article>
+          <article class="decision rise">
+            <span class="label">ADRs 0013 &amp; 0015 · Privacy</span>
+            <h3 style="margin-top:10px">Keep less than you could</h3>
+            <p>Reports can hold a name and a date of birth, so Cortex defaults to keeping the minimum. A report photo is saved only if the member ticks a box, off by default. A link shared with a family member works once, expires after a few days and shows no account details. Usage analytics count which features are used, never what a member wrote or which exam they had.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">The experience</span>
+      <div>
+        <h2>Designed to feel <em>calm</em></h2>
+        <p>After a report is explained, every medical term is highlighted inside its sentence. Tapping one opens a plain-language meaning and a question worth asking, which the member can save. One button makes a one-page <strong>visit sheet</strong> to print: the report, the plain words, their questions, and room for notes.</p>
+        <p>Two more features grew from the same question, “what does the patient need next?” An <strong>exam timeline</strong> puts each photo, explanation and note in date order, so someone with a yearly scan can see what changed. <strong>Share with family</strong> creates a read-only link to one exam, because people rarely take hard news in alone.</p>
+        <p>The home page sets the tone before sign-in: moving over a sample X-ray highlights an area and explains it in plain words, so a visitor sees what Cortex does before creating an account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">Outcome</span>
+      <div>
+        <h2>Shipped, tested and <em>live</em></h2>
+        <p>Cortex is live at its own domain with real sign-in, an approval flow run by admins, email from the app's own address, and the AI explanation in use. It passed the course's final acceptance on December 10, checked on the live site, not on my laptop.</p>
+        <div class="stats">
+          <div><b>265</b><span>commits from September to December</span></div>
+          <div><b>500+</b><span>automated tests across the API and the frontend</span></div>
+          <div><b>15</b><span>written decision records, each with the options I turned down</span></div>
+          <div><b>6</b><span>milestones demoed live, every two weeks</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap cs-grid">
+      <span class="label">What I learned</span>
+      <div>
+        <h2>What I'll <em>carry forward</em></h2>
+        <div class="learned">
+          <div class="rise"><h3>Test on the real platform</h3><p>My tests built requests by hand, so they never passed through Azure's proxy. The bug only existed where users were. Now I check the deployed app, not just the test run.</p></div>
+          <div class="rise"><h3>Write the decision down</h3><p>Writing an ADR, with the options I rejected, made me defend each choice before I built it. Months later, it still explains why the code is the way it is.</p></div>
+          <div class="rise"><h3>In health, safe beats impressive</h3><p>Not reading the scan was the hardest feature to leave out. It was also the right call for the people Cortex is for.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="next-study" href="/work/scholarship-calculator">
+    <div class="wrap">
+      <span class="label">Next case study</span>
+      <strong>Scholarship Calculator <svg aria-hidden="true"><use href="#i-arrow"/></svg></strong>
+    </div>
+  </a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/">Geovana <span>França</span></a>
+    <nav aria-label="Footer">
+      <a href="https://www.linkedin.com/in/geovanaluiza" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/geovanaluiza" target="_blank" rel="noopener">GitHub</a>
+      <a href="/resume">Resume</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <span>© <span id="year">2026</span> Geovana França</span>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
