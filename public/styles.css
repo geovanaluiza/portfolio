@@ -89,7 +89,8 @@ em{font-style:italic}
 .hero h1 em{color:var(--accent)}
 .hero-row{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:end;margin-top:44px}
 .lead{font-size:clamp(19px,1.8vw,23px);font-weight:300;line-height:1.55;color:var(--body);max-width:600px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta .social a{width:50px;height:50px}
 .status{display:inline-flex;align-items:flex-start;gap:10px;margin-top:28px;font-size:14px;color:var(--muted)}
 .status i{flex-shrink:0;margin-top:.55em;width:8px;height:8px;border-radius:50%;background:#6a9b5e;box-shadow:0 0 0 4px color-mix(in srgb,#6a9b5e 22%,transparent)}
 
