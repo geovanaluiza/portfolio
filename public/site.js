@@ -57,13 +57,9 @@
     sections.forEach(function (s) { so.observe(s); });
   }
 
-  // Visit counter (home page footer only).
-  var views = document.getElementById('views');
-  if (views) {
-    fetch('/api/views', { method: 'POST' })
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (d) { if (d.views) views.textContent = ' · ' + d.views.toLocaleString('en-US') + ' visits'; })
-      .catch(function () {});
+  // Record the visit for the admin stats; the count is not shown publicly.
+  if (document.getElementById('contactForm')) {
+    fetch('/api/views', { method: 'POST' }).catch(function () {});
   }
 
   // Contact form.

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://geovana-franca.vercel.app/sitemap.xml
+Sitemap: https://www.geovanafranca.dev/sitemap.xml
